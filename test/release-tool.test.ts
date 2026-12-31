@@ -101,17 +101,13 @@ test("prepare updates the versions and moves the unreleased changelog entries", 
   t.is(release("notes", "0.1.0").output, "### Added\n\n- First release.\n");
 });
 
-test("prepare keeps the format of the version headings and of driver.json", (t) => {
+test("prepare keeps the format of the version headings", (t) => {
   const { read, write, release } = createProject(t);
   write("CHANGELOG.md", CHANGELOG.replace("## 0.1.0", "## v0.1.0").replace("---\n\n", ""));
-  // Indented with tabs, and a nested version
-  const driver = '{\n\t"version": "0.1.0",\n\t"a": {\n\t\t"version": "1"\n\t},\n\t"release_date": "2026-01-02"\n}\n';
-  write("driver.json", driver);
 
   t.is(release("prepare", "0.2.0").status, 0);
 
   const date = JSON.parse(read("driver.json")).release_date;
-  t.is(read("driver.json"), driver.replace("0.1.0", "0.2.0").replace("2026-01-02", date));
   t.true(read("CHANGELOG.md").includes(`---\n\n## v0.2.0 - ${date}\n\n### Added\n`));
   t.true(read("CHANGELOG.md").includes("- Volume.\n\n## v0.1.0 - 2026-01-02\n"));
   t.is(release("check", "0.2.0").status, 0);

@@ -131,20 +131,9 @@ function prepare(version) {
   }
   const date = today();
 
-  // Only replaces the two values, to keep the format of the file
-  let driver = read("driver.json");
-  const indent = /^\{\n([ \t]+)"/.exec(driver)?.[1];
-  for (const [key, value] of Object.entries({ version, release_date: date })) {
-    const property = new RegExp(`^(${indent}"${key}": )"[^"]*"`, "m");
-    if (!property.test(driver)) {
-      fail(`driver.json: ${key} not found`);
-    }
-    driver = driver.replace(property, `$1"${value}"`);
-  }
-
   // Updates package.json and package-lock.json, without changing any dependency
   run("npm", ["version", version, "--no-git-tag-version", "--allow-same-version"]);
-  write("driver.json", driver);
+  write("driver.json", JSON.stringify({ ...readJson("driver.json"), version, release_date: date }, null, 2) + "\n");
 
   // The new section starts below the separator line. The old separator is between the entries and the last release.
   const [before, after] = changelog.split(UNRELEASED);
