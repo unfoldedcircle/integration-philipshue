@@ -5,7 +5,7 @@ import globals from "globals";
 
 export default tseslint.config(
   {
-    ignores: ["dist/", "docs/", "node_modules/", "tools/"]
+    ignores: ["dist/", "docs/", "node_modules/", "tools/", ".claude/worktrees/"]
   },
   eslint.configs.recommended,
   ...tseslint.configs.recommended,

@@ -10,7 +10,8 @@
     "lint": "eslint --fix .",
     "test": "tsc && ava dist/test/**/*.js",
     "build": "tsc && cp -r src/locales dist/src/",
-    "start": "npm run build && node dist/src/driver.js"
+    "start": "npm run build && node dist/src/driver.js",
+    "licenses": "node tools/licenses.mjs"
   },
   "author": "Unfolded Circle",
   "license": "MPL-2.0",
